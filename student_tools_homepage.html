@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naperville North | Student Tools</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #173451;
+  background: #f3f7fc;
+}
+header {
+  text-align: center;
+  padding: 75px 20px 60px;
+  background: linear-gradient(135deg, #12345a, #1769aa);
+  color: white;
+}
+.tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #ffad42;
+}
+header h1 {
+  font-size: clamp(38px, 7vw, 64px);
+  margin: 15px 0;
+}
+header p {
+  color: #e1edfa;
+  font-size: 18px;
+  line-height: 1.6;
+}
+main {
+  max-width: 900px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+.section-title {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #718096;
+  margin-bottom: 22px;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: white;
+  padding: 30px;
+  margin: 22px 0;
+  border-radius: 18px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 5px 22px #102b4912;
+  border: 1px solid #e1eaf3;
+  border-left: 5px solid #f39a32;
+  transition: 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #102b4920;
+}
+.number {
+  background: #e8f2fc;
+  color: #1769aa;
+  min-width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+.card h2 {
+  margin: 0 0 9px;
+  font-size: 24px;
+  color: #173451;
+}
+.card p {
+  margin: 0;
+  color: #66788a;
+  line-height: 1.6;
+}
+.arrow {
+  margin-left: auto;
+  color: #ed922b;
+  font-size: 26px;
+}
+.feedback {
+  margin-top: 65px;
+  padding: 45px 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #12345a, #1769aa);
+  color: white;
+  text-align: center;
+  border-bottom: 5px solid #f39a32;
+}
+.feedback h2 {
+  font-size: 29px;
+  margin-top: 0;
+}
+.feedback p {
+  color: #e1edfa;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+.feedback-button {
+  display: inline-block;
+  background: #f39a32;
+  color: #173451;
+  padding: 16px 30px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+.feedback-button:hover {
+  background: #ffb85c;
+  transform: translateY(-3px);
+}
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #718096;
+  font-size: 14px;
+}
+@media (max-width: 550px) {
+  header { padding: 55px 18px 40px; }
+  .card { padding: 20px; gap: 14px; }
+  .card h2 { font-size: 19px; }
+  .number { min-width: 48px; height: 48px; }
+  .arrow { display: none; }
+  .feedback { padding: 35px 20px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">NAPERVILLE NORTH HIGH SCHOOL</div>
+  <h1>Student Tools</h1>
+  <p>Everything you need to make school life easier.</p>
+</header>
+<main>
+  <h3 class="section-title">Explore our tools</h3>
+  <a class="card" href="https://freecalcs.github.io/MapNNHS/" target="_blank" rel="noopener">
+    <div class="number">01</div>
+    <div>
+      <h2>Map</h2>
+      <p>Navigate Naperville North and find your way around school.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </a>
+  <a class="card" href="https://freecalcs.github.io/clubfinder/" target="_blank" rel="noopener">
+    <div class="number">02</div>
+    <div>
+      <h2>Clubfinder</h2>
+      <p>Discover school clubs, explore activities, and find your community.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </a>
+  <a class="card" href="https://freecalcs.github.io/GradeMaster5.0/" target="_blank" rel="noopener">
+    <div class="number">03</div>
+    <div>
+      <h2>GradeMaster</h2>
+      <p>Calculate your grades, understand your GPA, and plan your academic goals.</p>
+    </div>
+    <div class="arrow">↗</div>
+  </a>
+  <section class="feedback">
+    <h2>We want your feedback!</h2>
+    <p>Help us make these tools even better. Share suggestions, report issues, or tell us what other tools you'd like to see for Naperville North students. Your feedback matters!</p>
+    <a class="feedback-button" href="https://docs.google.com/forms/d/1UFkgbZQ58nFBzRWTKiKoWQOnBclKow4ZnGDO24SXQ9w/" target="_blank" rel="noopener">Share your feedback →</a>
+  </section>
+</main>
+<footer>Built to make student life easier at Naperville North.</footer>
+</body>
+</html>
