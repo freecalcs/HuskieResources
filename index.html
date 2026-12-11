@@ -1,182 +1,626 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naperville North | Student Tools</title>
+<title>NNHS | Student Tools</title>
+
 <style>
-* { box-sizing: border-box; }
+:root {
+  --navy: #102b50;
+  --blue: #1e4e83;
+  --orange: #f28c28;
+  --bg: #f3f6fb;
+  --text: #192e49;
+  --muted: #718096;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: #173451;
-  background: #f3f7fc;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* HEADER */
+
 header {
-  text-align: center;
-  padding: 75px 20px 60px;
-  background: linear-gradient(135deg, #12345a, #1769aa);
+  background: linear-gradient(120deg, #102b50, #1d4e7c);
   color: white;
+  padding: 27px 6%;
 }
-.tag {
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: bold;
-  color: #ffad42;
-}
-header h1 {
-  font-size: clamp(38px, 7vw, 64px);
-  margin: 15px 0;
-}
-header p {
-  color: #e1edfa;
-  font-size: 18px;
-  line-height: 1.6;
-}
-main {
-  max-width: 900px;
-  margin: 45px auto;
-  padding: 0 20px;
-}
-.section-title {
-  font-size: 14px;
-  letter-spacing: 2px;
-  color: #718096;
-  margin-bottom: 22px;
-}
-.card {
+
+.header-content {
+  max-width: 1150px;
+  margin: auto;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 23px;
+}
+
+.mascot {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
   background: white;
-  padding: 30px;
-  margin: 22px 0;
-  border-radius: 18px;
-  text-decoration: none;
-  color: inherit;
-  box-shadow: 0 5px 22px #102b4912;
-  border: 1px solid #e1eaf3;
-  border-left: 5px solid #f39a32;
-  transition: 0.2s ease;
+  border: 4px solid var(--orange);
+  object-fit: contain;
+  padding: 7px;
 }
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px #102b4920;
-}
-.number {
-  background: #e8f2fc;
-  color: #1769aa;
-  min-width: 60px;
-  height: 60px;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
+
+.school {
+  color: #ffb56c;
+  font-size: 12px;
   font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
 }
-.card h2 {
-  margin: 0 0 9px;
-  font-size: 24px;
-  color: #173451;
+
+header h1 {
+  font-size: 40px;
+  margin: 0 0 7px;
 }
-.card p {
+
+header p {
+  color: #d4e1ef;
   margin: 0;
-  color: #66788a;
-  line-height: 1.6;
+  font-size: 15px;
 }
-.arrow {
-  margin-left: auto;
-  color: #ed922b;
-  font-size: 26px;
+
+/* MAIN */
+
+main {
+  max-width: 1150px;
+  margin: 32px auto;
+  padding: 0 22px;
 }
-.feedback {
-  margin-top: 65px;
-  padding: 45px 30px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #12345a, #1769aa);
-  color: white;
-  text-align: center;
-  border-bottom: 5px solid #f39a32;
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
 }
-.feedback h2 {
-  font-size: 29px;
-  margin-top: 0;
+
+.heading h2 {
+  margin: 0 0 5px;
+  font-size: 25px;
 }
-.feedback p {
-  color: #e1edfa;
-  line-height: 1.7;
-  max-width: 600px;
-  margin: 0 auto 25px;
-}
-.feedback-button {
-  display: inline-block;
-  background: #f39a32;
-  color: #173451;
-  padding: 16px 30px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 16px;
-  transition: 0.2s ease;
-}
-.feedback-button:hover {
-  background: #ffb85c;
-  transform: translateY(-3px);
-}
-footer {
-  text-align: center;
-  padding: 30px 20px;
-  color: #718096;
+
+.heading p {
+  color: var(--muted);
+  margin: 0;
   font-size: 14px;
 }
-@media (max-width: 550px) {
-  header { padding: 55px 18px 40px; }
-  .card { padding: 20px; gap: 14px; }
-  .card h2 { font-size: 19px; }
-  .number { min-width: 48px; height: 48px; }
-  .arrow { display: none; }
-  .feedback { padding: 35px 20px; }
+
+.date {
+  background: #fff0df;
+  color: #96500c;
+  border: 1px solid #ffddb8;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* TOOL GRID */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  min-height: 190px;
+  background: white;
+  border: 1px solid #e2e9f1;
+  border-radius: 17px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 5px 18px #17385809;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #17385817;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.map { border-top: 5px solid #2873b9; }
+.clubs { border-top: 5px solid var(--orange); }
+.grades { border-top: 5px solid #4c83b9; }
+.bell { border-top: 5px solid #e6a13d; }
+.study { border-top: 5px solid #8a9fbd; }
+.course { border-top: 5px solid #7b9c88; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin: 3px 0 8px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.visuals {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.emoji {
+  width: 42px;
+  height: 42px;
+  background: #fff3e7;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.picture {
+  width: 73px;
+  height: 65px;
+  background: #edf3fa;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.picture svg {
+  width: 62px;
+  height: 55px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 17px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.arrow {
+  color: var(--orange);
+  font-size: 20px;
+}
+
+/* COMING SOON */
+
+.coming {
+  border-style: dashed;
+  background: #fafbfd;
+  cursor: default;
+}
+
+.coming .bottom {
+  color: #8997a8;
+}
+
+/* FEEDBACK */
+
+.feedback {
+  margin-top: 22px;
+  background: white;
+  border: 1px solid #e2e9f1;
+  border-radius: 16px;
+  padding: 21px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.feedback h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.feedback p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.feedback a {
+  background: var(--orange);
+  color: #172b4d;
+  text-decoration: none;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+.feedback a:hover {
+  background: #ffad55;
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: #8794a5;
+  font-size: 12px;
+  padding: 5px 15px 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 560px) {
+  .header-content {
+    gap: 14px;
+  }
+
+  .mascot {
+    width: 78px;
+    height: 78px;
+  }
+
+  header h1 {
+    font-size: 29px;
+  }
+
+  .school {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 165px;
+  }
+
+  .feedback {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .feedback a {
+    text-align: center;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="tag">NAPERVILLE NORTH HIGH SCHOOL</div>
-  <h1>Student Tools</h1>
-  <p>Everything you need to make school life easier.</p>
+  <div class="header-content">
+
+    <!-- NAPERVILLE NORTH HUSKIES LOGO -->
+    <img
+      class="mascot"
+      src="https://www.realclipart.com/png/middle/334-3346029_naperville-north-high-school-naperville-north-high-school-huskies.png"
+      alt="Naperville North Huskies logo"
+      onerror="this.onerror=null;this.src='https://www.realclipart.com/png/small/334-3346029_naperville-north-high-school-naperville-north-high-school-huskies.png';"
+    >
+
+    <div>
+      <div class="school">
+        NAPERVILLE NORTH HIGH SCHOOL
+      </div>
+
+      <h1>Student Tools</h1>
+
+      <p>Your school day, organized in one place.</p>
+    </div>
+
+  </div>
 </header>
+
 <main>
-  <h3 class="section-title">Explore our tools</h3>
-  <a class="card" href="https://freecalcs.github.io/MapNNHS/" target="_blank" rel="noopener">
-    <div class="number">01</div>
+
+  <div class="heading">
     <div>
-      <h2>Map</h2>
-      <p>Navigate Naperville North and find your way around school.</p>
+      <h2>Your Student Dashboard</h2>
+      <p>Choose a tool to get started.</p>
     </div>
-    <div class="arrow">↗</div>
-  </a>
-  <a class="card" href="https://freecalcs.github.io/clubfinder/" target="_blank" rel="noopener">
-    <div class="number">02</div>
-    <div>
-      <h2>Clubfinder</h2>
-      <p>Discover school clubs, explore activities, and find your community.</p>
+
+    <div class="date" id="date">
+      NNHS STUDENT TOOLKIT
     </div>
-    <div class="arrow">↗</div>
-  </a>
-  <a class="card" href="https://freecalcs.github.io/GradeMaster5.0/" target="_blank" rel="noopener">
-    <div class="number">03</div>
-    <div>
-      <h2>GradeMaster</h2>
-      <p>Calculate your grades, understand your GPA, and plan your academic goals.</p>
+  </div>
+
+  <section class="grid">
+
+    <!-- MAP -->
+    <a
+      class="card map"
+      href="https://freecalcs.github.io/MapNNHS/"
+    >
+      <div class="card-top">
+        <div>
+          <h3>Map</h3>
+          <p>
+            Find classrooms and navigate around
+            Naperville North.
+          </p>
+        </div>
+
+        <div class="visuals">
+          <div class="emoji">📍</div>
+
+          <div class="picture">
+            <svg viewBox="0 0 80 65" fill="none">
+              <path d="M9 9h62v47H9z" fill="#dce9f7"/>
+              <path d="M9 24h62M9 40h62M29 9v47M51 9v47"
+                stroke="#9bb6d2" stroke-width="3"/>
+              <path d="M40 14c-8 0-14 6-14 14
+                0 10 14 24 14 24s14-14 14-24
+                c0-8-6-14-14-14z" fill="#f28c28"/>
+              <circle cx="40" cy="28" r="5" fill="white"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        OPEN MAP <span class="arrow">↗</span>
+      </div>
+    </a>
+
+    <!-- CLUBFINDER -->
+    <a
+      class="card clubs"
+      href="https://freecalcs.github.io/clubfinder/"
+    >
+      <div class="card-top">
+        <div>
+          <h3>Clubfinder</h3>
+          <p>
+            Explore clubs, activities, and ways
+            to get involved.
+          </p>
+        </div>
+
+        <div class="visuals">
+          <div class="emoji">🤝</div>
+
+          <div class="picture">
+            <svg viewBox="0 0 80 65" fill="none">
+              <circle cx="25" cy="22" r="10" fill="#f4b36f"/>
+              <circle cx="54" cy="22" r="10" fill="#7ea5ce"/>
+              <path d="M8 53c1-13 8-20 17-20
+                s16 7 17 20" fill="#f28c28"/>
+              <path d="M38 53c1-13 7-20 16-20
+                s17 7 18 20" fill="#245b91"/>
+              <path d="M31 40l9 8 9-8" stroke="white"
+                stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        FIND A CLUB <span class="arrow">↗</span>
+      </div>
+    </a>
+
+    <!-- GRADEMASTER -->
+    <a
+      class="card grades"
+      href="https://freecalcs.github.io/GradeMaster5.0/"
+    >
+      <div class="card-top">
+        <div>
+          <h3>GradeMaster</h3>
+          <p>
+            Calculate grades and track your GPA goals.
+          </p>
+        </div>
+
+        <div class="visuals">
+          <div class="emoji">📊</div>
+
+          <div class="picture">
+            <svg viewBox="0 0 80 65" fill="none">
+              <rect x="10" y="8" width="60" height="49"
+                rx="7" fill="#dce9f7"/>
+              <path d="M20 45V34h9v11
+                M36 45V25h9v20
+                M52 45V16h9v29"
+                fill="#f28c28"/>
+              <path d="M17 49h48" stroke="#245b91"
+                stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        OPEN GRADEMASTER <span class="arrow">↗</span>
+      </div>
+    </a>
+
+    <!-- BELL SCHEDULE -->
+    <a
+      class="card bell"
+      href="https://freecalcs.github.io/bell/"
+    >
+      <div class="card-top">
+        <div>
+          <h3>Bell Schedule</h3>
+          <p>
+            See today's periods and check the
+            live countdown timer.
+          </p>
+        </div>
+
+        <div class="visuals">
+          <div class="emoji">⏰</div>
+
+          <div class="picture">
+            <svg viewBox="0 0 80 65" fill="none">
+              <circle cx="40" cy="34" r="23"
+                fill="#dce9f7" stroke="#245b91" stroke-width="4"/>
+              <path d="M40 18v17l12 7" stroke="#f28c28"
+                stroke-width="4" stroke-linecap="round"/>
+              <path d="M25 8l-8 7M55 8l8 7"
+                stroke="#245b91" stroke-width="4"
+                stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        VIEW SCHEDULE <span class="arrow">↗</span>
+      </div>
+    </a>
+
+    <!-- STUDY TOOL GENERATOR -->
+    <div class="card study coming">
+      <div class="card-top">
+        <div>
+          <h3>Study Tool Generator</h3>
+          <p>
+            Create study materials to help
+            prepare for class.
+          </p>
+        </div>
+
+        <div class="visuals">
+          <div class="emoji">📝</div>
+
+          <div class="picture">
+            <svg viewBox="0 0 80 65" fill="none">
+              <rect x="20" y="7" width="42" height="52"
+                rx="5" fill="#dce9f7"
+                stroke="#245b91" stroke-width="2"/>
+              <path d="M29 21h24M29 31h24M29 41h15"
+                stroke="#f28c28" stroke-width="3"
+                stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        COMING SOON <span class="arrow">•</span>
+      </div>
     </div>
-    <div class="arrow">↗</div>
-  </a>
-  <section class="feedback">
-    <h2>We want your feedback!</h2>
-    <p>Help us make these tools even better. Share suggestions, report issues, or tell us what other tools you'd like to see for Naperville North students. Your feedback matters!</p>
-    <a class="feedback-button" href="https://docs.google.com/forms/d/1UFkgbZQ58nFBzRWTKiKoWQOnBclKow4ZnGDO24SXQ9w/" target="_blank" rel="noopener">Share your feedback →</a>
+
+    <!-- COURSE PLANNER -->
+    <div class="card course coming">
+      <div class="card-top">
+        <div>
+          <h3>Course Planner</h3>
+          <p>
+            Organize classes and plan
+            your future schedule.
+          </p>
+        </div>
+
+        <div class="visuals">
+          <div class="emoji">🗓️</div>
+
+          <div class="picture">
+            <svg viewBox="0 0 80 65" fill="none">
+              <rect x="12" y="12" width="56" height="43"
+                rx="6" fill="#dce9f7"
+                stroke="#245b91" stroke-width="2"/>
+              <path d="M12 24h56" stroke="#f28c28"
+                stroke-width="5"/>
+              <path d="M25 8v10M55 8v10"
+                stroke="#245b91" stroke-width="4"
+                stroke-linecap="round"/>
+              <path d="M23 34h8M39 34h8
+                M23 44h8M39 44h8"
+                stroke="#7295b9" stroke-width="4"
+                stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        COMING SOON <span class="arrow">•</span>
+      </div>
+    </div>
+
   </section>
+
+  <!-- FEEDBACK -->
+  <section class="feedback">
+
+    <div>
+      <h3>Help improve these tools</h3>
+
+      <p>
+        Have an idea or found something that could
+        work better? Share your feedback.
+      </p>
+    </div>
+
+    <a
+      href="https://docs.google.com/forms/d/1UFkgbZQ58nFBzRWTKiKoWQOnBclKow4ZnGDO24SXQ9w/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Share Your Feedback ↗
+    </a>
+
+  </section>
+
 </main>
-<footer>Built to make student life easier at Naperville North.</footer>
+
+<footer>
+  Built to make student life easier at Naperville North.
+</footer>
+
+<script>
+const today = new Date();
+
+document.getElementById("date").textContent =
+  today.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric"
+  }).toUpperCase();
+</script>
+
 </body>
 </html>
